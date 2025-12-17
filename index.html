@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanvi Fashion | Ultimate Management Suite v10.1</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           PREMIUM DESIGN SYSTEM (CSS)
+           ============================================================ */
+        :root {
+            --primary: #d946ef; 
+            --primary-dark: #a21caf;
+            --secondary: #6366f1;
+            --bg: #050505; 
+            --surface: #111111; 
+            --surface-light: #1a1a1a;
+            --text-main: #ffffff; 
+            --text-muted: #a1a1aa; 
+            --border: #262626; 
+            --success: #10b981; 
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --grad: linear-gradient(135deg, #d946ef 0%, #6366f1 100%);
+            --grad-hover: linear-gradient(135deg, #a21caf 0%, #4f46e5 100%);
+        }
+
+        body.light-mode {
+            --bg: #f3f4f6; --surface: #ffffff; --surface-light: #f9fafb;
+            --text-main: #111827; --text-muted: #6b7280; --border: #e5e7eb;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-x: hidden;
+        }
+
+        /* BANNER */
+        .top-marquee {
+            background: var(--grad);
+            color: white;
+            padding: 10px 0;
+            overflow: hidden;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .marquee-content {
+            display: flex;
+            white-space: nowrap;
+            animation: slide-left 30s linear infinite;
+        }
+
+        .marquee-content span { padding: 0 40px; }
+
+        @keyframes slide-left { 
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } 
+        }
+
+        /* HEADER */
+        header {
+            background: rgba(17, 17, 17, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .actions { display: flex; gap: 12px; }
+
+        .btn-icon {
+            width: 44px; height: 44px;
+            border-radius: 14px;
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: 0.3s;
+            position: relative;
+        }
+
+        .btn-icon:hover { 
+            border-color: var(--primary); 
+            transform: translateY(-2px);
+            color: var(--primary);
+        }
+
+        .dot {
+            position: absolute; top: -4px; right: -4px;
+            background: var(--primary); color: white;
+            font-size: 10px; width: 20px; height: 20px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            border: 3px solid var(--bg);
+        }
+
+        /* SHOPPING AREA */
+        .main-container { max-width: 1400px; margin: 0 auto; padding: 30px 5%; }
+
+        .search-box {
+            position: relative; max-width: 600px; margin: 0 auto 50px;
+        }
+
+        .search-input {
+            width: 100%; padding: 18px 25px 18px 55px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+
+        .search-input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 15px rgba(217, 70, 239, 0.2); }
+
+        .search-icon { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+
+        /* GRID & CARDS */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 25px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+
+        .img-wrap { width: 100%; height: 400px; position: relative; overflow: hidden; }
+        .img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .card:hover .img-wrap img { transform: scale(1.08); }
+
+        .badge {
+            position: absolute; top: 15px; left: 15px;
+            background: var(--primary); color: white;
+            padding: 5px 12px; border-radius: 10px; font-size: 11px; font-weight: 700;
+        }
+
+        .info { padding: 20px; }
+        .price { font-size: 1.5rem; font-weight: 800; margin: 10px 0; }
+        .old-p { font-size: 1rem; color: var(--text-muted); text-decoration: line-through; margin-left: 8px; font-weight: 400; }
+
+        .btn-buy {
+            width: 100%; padding: 14px;
+            background: var(--grad); color: white;
+            border: none; border-radius: 15px;
+            font-weight: 700; cursor: pointer;
+            transition: 0.3s; margin-top: 10px;
+        }
+
+        .btn-buy:hover { background: var(--grad-hover); transform: scale(1.02); }
+
+        /* MODALS */
+        .overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.92); backdrop-filter: blur(10px);
+            z-index: 2000; overflow-y: auto; padding: 20px;
+        }
+
+        .modal {
+            background: var(--surface); max-width: 900px;
+            margin: 20px auto; border-radius: 30px;
+            padding: 40px; border: 1px solid var(--border);
+            position: relative; animation: pop 0.4s ease-out;
+        }
+
+        @keyframes pop { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        .close { position: absolute; top: 25px; right: 25px; font-size: 28px; cursor: pointer; color: var(--text-muted); }
+
+        .inp {
+            width: 100%; padding: 15px; margin-bottom: 15px;
+            background: var(--surface-light); border: 1px solid var(--border);
+            border-radius: 15px; color: var(--text-main); font-size: 16px;
+        }
+
+        /* ADMIN DASH */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .stat-card { background: var(--surface-light); padding: 20px; border-radius: 20px; border-left: 4px solid var(--primary); }
+        .stat-card h4 { color: var(--text-muted); font-size: 12px; margin-bottom: 5px; }
+        .stat-card b { font-size: 1.8rem; }
+
+        .tab-btn {
+            padding: 10px 20px; border-radius: 12px; border: 1px solid var(--border);
+            background: none; color: var(--text-main); cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn.active { background: var(--primary); border-color: var(--primary); }
+
+        .order-row {
+            background: var(--surface-light); padding: 20px; border-radius: 15px;
+            margin-bottom: 12px; border: 1px solid var(--border);
+        }
+
+        .status-tag { padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+        .st-pending { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+        .st-delivered { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+
+        /* FLOATING SOCIAL */
+        .social-dock { position: fixed; bottom: 30px; right: 30px; z-index: 1500; display: flex; flex-direction: column; gap: 12px; }
+        .s-link { 
+            width: 55px; height: 55px; border-radius: 50%; display: flex; 
+            align-items: center; justify-content: center; color: white; font-size: 22px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3); transition: 0.3s; cursor: pointer;
+        }
+        .s-link:hover { transform: scale(1.1) rotate(8deg); }
+
+        @media (max-width: 768px) {
+            .product-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+            .img-wrap { height: 240px; }
+            .modal { padding: 20px; }
+            .logo { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-marquee">
+        <div class="marquee-content" id="bannerContent">
+            <span>✨ TANVI FASHION EXCLUSIVE: SURAT SAREES & KURTIS - 20% DISCOUNT APPLIED | FREE SHIPPING ON ALL ORDERS ✨</span>
+            <span>✨ TANVI FASHION EXCLUSIVE: SURAT SAREES & KURTIS - 20% DISCOUNT APPLIED | FREE SHIPPING ON ALL ORDERS ✨</span>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo" onclick="location.reload()">TANVI FASHION</div>
+        <div class="actions">
+            <div class="btn-icon" onclick="toggleT()"><i id="tIcon" class="fas fa-moon"></i></div>
+            <div class="btn-icon" onclick="window.open(INSTA_URL)"><i class="fab fa-instagram"></i></div>
+            <div class="btn-icon" onclick="openBag()">
+                <i class="fas fa-shopping-cart"></i>
+                <div class="dot" id="cartCount">0</div>
+            </div>
+            <div class="btn-icon" onclick="authAdmin()"><i class="fas fa-user-shield"></i></div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="search-box">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="pSearch" class="search-input" placeholder="Search Saree, Kurti... (प्रोडक्ट खोजें)" onkeyup="filterP()">
+        </div>
+
+        <div class="product-grid" id="pGrid"></div>
+    </div>
+
+    <div id="cartModal" class="overlay">
+        <div class="modal">
+            <span class="close" onclick="closeAll()">&times;</span>
+            <h2 style="margin-bottom:20px">🛍️ Your Selection</h2>
+            <div id="bagItems" style="margin-bottom:25px; border-bottom:1px solid var(--border);"></div>
+            
+            <div style="display:flex; justify-content:space-between; margin-bottom:30px">
+                <h3>Total Payable:</h3>
+                <h3 id="bagTotal" style="color:var(--primary)">₹0</h3>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <input type="text" id="oName" class="inp" placeholder="आपका नाम (Full Name)">
+                <input type="text" id="oPhone" class="inp" placeholder="WhatsApp नंबर">
+            </div>
+            <textarea id="oAddr" class="inp" placeholder="पूरा पता: हाउस नंबर, गली, शहर, पिनकोड" rows="3"></textarea>
+
+            <h4 style="margin-bottom:12px">भुगतान का तरीका (Payment):</h4>
+            <div style="display:flex; gap:12px; margin-bottom:25px">
+                <button id="mOnline" class="btn-buy" style="background:var(--surface-light); border:1px solid var(--border);" onclick="setM('Online')">Online Payment</button>
+                <button id="mCod" class="btn-buy" style="background:var(--surface-light); border:1px solid var(--border);" onclick="setM('COD')">COD (Cash)</button>
+            </div>
+
+            <div id="qrSec" style="display:none; text-align:center; padding:20px; background:white; border-radius:20px; margin-bottom:20px">
+                <img id="qrImg" src="" style="width:180px">
+                <p id="upiTxt" style="color:black; font-weight:800; margin-top:10px"></p>
+                <p style="color:#666; font-size:11px">Scan to pay and share screenshot on WhatsApp.</p>
+            </div>
+
+            <button class="btn-buy" onclick="placeOrder()">📦 Place Order via WhatsApp</button>
+        </div>
+    </div>
+
+    <div id="adminModal" class="overlay">
+        <div class="modal" style="max-width:1100px">
+            <span class="close" onclick="closeAll()">&times;</span>
+            <h2 style="margin-bottom:30px">👑 Command Dashboard</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card"><h4>Confirmed Sales</h4><b id="stRev" style="color:var(--success)">₹0</b></div>
+                <div class="stat-card"><h4>Pending Orders</h4><b id="stPen" style="color:var(--warning)">0</b></div>
+                <div class="stat-card"><h4>Total Orders</h4><b id="stTot">0</b></div>
+                <div class="stat-card"><h4>Discount</h4><b id="stDisc">0%</b></div>
+            </div>
+
+            <div style="display:flex; gap:10px; margin-bottom:25px; overflow-x:auto; padding-bottom:5px">
+                <button id="t1" class="tab-btn active" onclick="goT('orders')">Orders Log</button>
+                <button id="t2" class="tab-btn" onclick="goT('inventory')">Inventory</button>
+                <button id="t3" class="tab-btn" onclick="goT('settings')">Settings</button>
+                <button class="tab-btn" style="background:#1D6F42; border:none; color:white;" onclick="exportCSV('full')">Full CSV</button>
+                <button class="tab-btn" style="background:#3b82f6; border:none; color:white;" onclick="exportCSV('today')">Today's Sales</button>
+                <button class="tab-btn" style="background:#25D366; border:none; color:white;" onclick="waReport()">WA Report</button>
+            </div>
+
+            <div id="tabO"><div id="orderList"></div></div>
+
+            <div id="tabI" style="display:none">
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:20px">
+                    <input type="text" id="inN" class="inp" placeholder="Item Name">
+                    <input type="number" id="inP" class="inp" placeholder="Price">
+                    <input type="text" id="inI" class="inp" placeholder="Image URL">
+                    <input type="text" id="inC" class="inp" placeholder="Category">
+                </div>
+                <button class="btn-buy" onclick="addP()">Add Product</button>
+                <div id="invList" style="margin-top:30px"></div>
+            </div>
+
+            <div id="tabS" style="display:none">
+                <div style="max-width:500px">
+                    <label>UPI ID:</label><input type="text" id="sUpi" class="inp">
+                    <label>QR URL:</label><input type="text" id="sQr" class="inp">
+                    <label>Discount %:</label><input type="number" id="sDisc" class="inp">
+                    <label>Banner Msg:</label><input type="text" id="sBan" class="inp">
+                    <button class="btn-buy" onclick="saveConfig()">Update All Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="social-dock">
+        <div class="s-link" style="background:radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285AEB 90%)" onclick="window.open(INSTA_URL)"><i class="fab fa-instagram"></i></div>
+        <div class="s-link" style="background:#25D366" onclick="window.open('https://wa.me/919673052734?text=Hi, I want to see your collection!')"><i class="fab fa-whatsapp"></i></div>
+    </div>
+
+    <script>
+        /* ============================================================
+           CORE LOGIC (JAVASCRIPT)
+           ============================================================ */
+        const AGENTS = ["9673052734", "7878395143", "9016132095", "8799404725"];
+        const INSTA_URL = "https://www.instagram.com/tanvi.fashionstore?igsh=MWVwam9oN2I0YTZ0cA==";
+
+        let inventory = JSON.parse(localStorage.getItem('TF_V11_P')) || [
+            {id:1, name:'Luxe Sabyasachi Saree', price:5500, image:'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500', cat:'Saree'},
+            {id:2, name:'Elegant Floral Kurti', price:2200, image:'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=500', cat:'Kurti'}
+        ];
+        let orders = JSON.parse(localStorage.getItem('TF_V11_O')) || [];
+        let config = JSON.parse(localStorage.getItem('TF_V11_C')) || { 
+            upi: 'tanvi@upi', qr: 'https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=tanvi@upi', 
+            disc: 20, banner: '✨ TANVI FASHION EXCLUSIVE: SURAT SAREES & KURTIS - 20% DISCOUNT APPLIED | FREE SHIPPING ON ALL ORDERS ✨'
+        };
+
+        let cart = []; let method = 'Online';
+
+        function init() {
+            renderP(inventory);
+            document.getElementById('bannerContent').innerHTML = `<span>${config.banner}</span><span>${config.banner}</span>`;
+            document.getElementById('cartCount').innerText = cart.length;
+        }
+
+        function renderP(data) {
+            const grid = document.getElementById('pGrid');
+            grid.innerHTML = data.map(p => {
+                const final = Math.round(p.price * (1 - config.disc/100));
+                return `
+                <div class="card">
+                    <div class="img-wrap"><span class="badge">${p.cat}</span><img src="${p.image}"></div>
+                    <div class="info">
+                        <h3>${p.name}</h3>
+                        <div class="price">₹${final} <span class="old-p">₹${p.price}</span></div>
+                        <button class="btn-buy" onclick="quickBuy(${p.id})">Buy Now</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function quickBuy(id) { 
+            cart = [inventory.find(p => p.id === id)]; 
+            document.getElementById('cartCount').innerText = cart.length; 
+            openBag(); 
+        }
+
+        function openBag() {
+            const list = document.getElementById('bagItems');
+            let total = 0;
+            list.innerHTML = cart.map(item => {
+                const fp = Math.round(item.price * (1 - config.disc/100));
+                total += fp;
+                return `<div style="display:flex; justify-content:space-between; padding:12px 0;"><span>${item.name}</span><b>₹${fp}</b></div>`;
+            }).join('');
+            document.getElementById('bagTotal').innerText = '₹' + total;
+            setM('Online');
+            document.getElementById('cartModal').style.display = 'block';
+        }
+
+        function setM(m) {
+            method = m;
+            document.getElementById('mOnline').style.borderColor = m === 'Online' ? 'var(--primary)' : 'var(--border)';
+            document.getElementById('mCod').style.borderColor = m === 'COD' ? 'var(--primary)' : 'var(--border)';
+            document.getElementById('qrSec').style.display = m === 'Online' ? 'block' : 'none';
+            document.getElementById('qrImg').src = config.qr;
+            document.getElementById('upiTxt').innerText = "UPI ID: " + config.upi;
+        }
+
+        function placeOrder() {
+            const name = document.getElementById('oName').value, phone = document.getElementById('oPhone').value, addr = document.getElementById('oAddr').value;
+            if(!name || !phone || !addr) return alert("All fields are required!");
+
+            const oid = "TF" + Math.floor(1000 + Math.random() * 8999);
+            const now = new Date();
+            const time = now.toLocaleDateString() + " | " + now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+
+            const order = {
+                id: oid, name: name, phone: phone, address: addr,
+                items: cart.map(i => i.name).join(', '),
+                total: document.getElementById('bagTotal').innerText,
+                pay: method, status: 'Pending', date: time, rawDate: now.toISOString().split('T')[0]
+            };
+
+            orders.push(order);
+            localStorage.setItem('TF_V11_O', JSON.stringify(orders));
+
+            const text = `*NEW ORDER:* ${oid}\n📅 *Time:* ${time}\n👤 *Name:* ${name}\n📞 *WA:* ${phone}\n📍 *Addr:* ${addr}\n📦 *Items:* ${order.items}\n💰 *Amt:* ${order.total}\n💳 *Pay:* ${method}\n\n_Tanvi Fashion Surat_`;
+            window.open(`https://wa.me/91${AGENTS[0]}?text=${encodeURIComponent(text)}`);
+            
+            cart = []; document.getElementById('cartCount').innerText = 0; closeAll();
+        }
+
+        /* ADMIN */
+        function authAdmin() {
+            if(prompt("Admin Access PIN:") === "1012") {
+                document.getElementById('adminModal').style.display = 'block';
+                refreshAdm();
+            }
+        }
+
+        function refreshAdm() {
+            let rev = 0, pen = 0;
+            orders.forEach(o => {
+                if(o.status === 'Delivered') rev += parseInt(o.total.replace('₹',''));
+                if(o.status === 'Pending') pen++;
+            });
+
+            document.getElementById('stRev').innerText = '₹' + rev;
+            document.getElementById('stPen').innerText = pen;
+            document.getElementById('stTot').innerText = orders.length;
+            document.getElementById('stDisc').innerText = config.disc + '%';
+
+            document.getElementById('orderList').innerHTML = orders.slice().reverse().map(o => `
+                <div class="order-row">
+                    <div style="display:flex; justify-content:space-between">
+                        <b>${o.id} | ${o.name}</b>
+                        <span class="status-tag st-${o.status.toLowerCase()}">${o.status}</span>
+                    </div>
+                    <p style="font-size:12px; color:var(--text-muted); margin:8px 0;">${o.date} | ${o.items} | ${o.total}</p>
+                    <div style="display:flex; gap:8px;">
+                        ${o.status === 'Pending' ? `<button onclick="upd('${o.id}','Confirmed')" class="tab-btn" style="padding:5px 10px; font-size:11px;">Confirm</button>` : ''}
+                        ${o.status === 'Confirmed' ? `<button onclick="upd('${o.id}','Dispatched')" class="tab-btn" style="padding:5px 10px; font-size:11px; background:var(--secondary);">Dispatch</button>` : ''}
+                        ${o.status === 'Dispatched' ? `<button onclick="upd('${o.id}','Delivered')" class="tab-btn" style="padding:5px 10px; font-size:11px; background:var(--success);">Deliver</button>` : ''}
+                        <button onclick="delO('${o.id}')" class="tab-btn" style="padding:5px 10px; font-size:11px; color:var(--danger);">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('invList').innerHTML = inventory.map(p => `
+                <div style="display:flex; justify-content:space-between; padding:10px; border-bottom:1px solid var(--border);">
+                    <span>${p.name} (₹${p.price})</span>
+                    <i class="fas fa-trash" style="color:red; cursor:pointer;" onclick="delP(${p.id})"></i>
+                </div>
+            `).join('');
+
+            document.getElementById('sUpi').value = config.upi;
+            document.getElementById('sQr').value = config.qr;
+            document.getElementById('sDisc').value = config.disc;
+            document.getElementById('sBan').value = config.banner;
+        }
+
+        function upd(id, s) {
+            const idx = orders.findIndex(x => x.id === id);
+            orders[idx].status = s;
+            localStorage.setItem('TF_V11_O', JSON.stringify(orders));
+            refreshAdm();
+
+            const o = orders[idx];
+            const msg = `*ORDER STATUS:* ${s}\nHello ${o.name}, your order ${o.id} is now ${s}.\nTeam Tanvi Fashion.`;
+            if(confirm("Notify customer on WhatsApp?")) {
+                window.open(`https://wa.me/91${o.phone}?text=${encodeURIComponent(msg)}`);
+            }
+        }
+
+        function exportCSV(type) {
+            let data = orders;
+            if(type === 'today') {
+                const today = new Date().toISOString().split('T')[0];
+                data = orders.filter(o => o.rawDate === today);
+            }
+            if(data.length === 0) return alert("No data to export!");
+
+            let csv = "ID,Date,Customer,Phone,Address,Items,Amount,Status\n";
+            data.forEach(o => {
+                // Address quote escaping to prevent CSV corruption
+                csv += `${o.id},${o.date},${o.name},${o.phone},"${o.address.replace(/"/g, '""')}",${o.items},${o.total},${o.status}\n`;
+            });
+            const blob = new Blob([csv], {type: 'text/csv'});
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `Tanvi_Report_${type}_${Date.now()}.csv`;
+            a.click();
+        }
+
+        function waReport() {
+            let r = "*MASTER SALES REPORT*\n";
+            orders.forEach(o => r += `${o.id} | ${o.name} | ${o.total} | ${o.status}\n`);
+            window.open(`https://wa.me/?text=${encodeURIComponent(r)}`);
+        }
+
+        function addP() {
+            const p = { id:Date.now(), name:document.getElementById('inN').value, price:document.getElementById('inP').value, image:document.getElementById('inI').value, cat:document.getElementById('inC').value };
+            inventory.push(p); localStorage.setItem('TF_V11_P', JSON.stringify(inventory)); renderP(inventory); refreshAdm();
+        }
+
+        function delP(id) { inventory = inventory.filter(p => p.id !== id); localStorage.setItem('TF_V11_P', JSON.stringify(inventory)); renderP(inventory); refreshAdm(); }
+        function delO(id) { if(confirm("Delete record?")) { orders = orders.filter(o => o.id !== id); localStorage.setItem('TF_V11_O', JSON.stringify(orders)); refreshAdm(); } }
+
+        function saveConfig() {
+            config.upi = document.getElementById('sUpi').value;
+            config.qr = document.getElementById('sQr').value;
+            config.disc = document.getElementById('sDisc').value;
+            config.banner = document.getElementById('sBan').value;
+            localStorage.setItem('TF_V11_C', JSON.stringify(config));
+            location.reload();
+        }
+
+        function filterP() {
+            const q = document.getElementById('pSearch').value.toLowerCase();
+            renderP(inventory.filter(p => p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)));
+        }
+
+        function toggleT() {
+            document.body.classList.toggle('light-mode');
+            document.getElementById('tIcon').className = document.body.classList.contains('light-mode') ? 'fas fa-sun' : 'fas fa-moon';
+        }
+
+        function goT(t) {
+            document.getElementById('tabO').style.display = t === 'orders' ? 'block' : 'none';
+            document.getElementById('tabI').style.display = t === 'inventory' ? 'block' : 'none';
+            document.getElementById('tabS').style.display = t === 'settings' ? 'block' : 'none';
+            document.getElementById('t1').className = t === 'orders' ? 'tab-btn active' : 'tab-btn';
+            document.getElementById('t2').className = t === 'inventory' ? 'tab-btn active' : 'tab-btn';
+            document.getElementById('t3').className = t === 'settings' ? 'tab-btn active' : 'tab-btn';
+        }
+
+        function closeAll() { document.querySelectorAll('.overlay').forEach(o => o.style.display = 'none'); }
+
+        init();
+    </script>
+</body>
+</html>
